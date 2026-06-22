@@ -1,0 +1,43 @@
+# ==============================================================================
+# Parameter Calibration Dataset for EV Battery System Optimal Control
+# Configuration Profile: Thermal Management Simulation under Plant Faults
+# ==============================================================================
+
+# --- Temporal Discretization Grid Configuration ---
+param N_int := 100;
+param t0    := 0;
+param tf    := 3600;
+param dt    := 36;
+
+# --- Battery Plant Thermal & Geometry Characterization ---
+param m          := 10;      
+param Cb         := 1000;     
+param h          := 0;        
+param A          := 0.35;     
+param T_amb      := 25;       
+
+# --- Electrochemical Operational Parameters ---
+param dUoc_dT    := -0.0005;  
+param U_oc       := 360;      
+param Q_capacity := 60;       
+
+# --- Objective Function Weights & Kinetic Factors ---
+param c1 := 1.0e-2;           
+param c2 := 1.0e-2;           
+param B0 := 1.0e-7;           
+param Ea := 30000;            
+param Rg := 8.314;            
+param z  := 2;                
+param P_req := 1200;          
+
+# --- Plant Operating Envelopes & Safety Bounds ---
+param T_init   := 45;         
+param SoC_init := 0.80;       
+param T_max    := 50;         
+
+# --- Numerical Bounding & Solver Controls ---
+param P_batt_min := 0;
+param P_batt_max := 1500;
+param eps_smooth := 1.0e-6;
+param BigM       := 500;
+param apply_temp_constraint := 0;

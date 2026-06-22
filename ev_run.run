@@ -1,0 +1,40 @@
+# ==============================================================================
+# Command Script: ev_run.run
+# Standard AMPL Control Script for Battery Power & Thermal Management OCP
+# ==============================================================================
+
+# Reset the symbolic environment workspace
+reset;
+
+# Load numerical mathematical formulations and operational datasets
+model ev_model.mod;
+data ev_data.dat;
+
+# Instruct workspace to invoke interior-point solver (IPOPT)
+option solver ipopt;
+
+# ------------------------------------------------------------------------------
+# Execution Profile 1: Case I (Baseline Unconstrained Simulation)
+# ------------------------------------------------------------------------------
+printf "\n==================================================\n";
+printf "Executing Task: Case I (Unconstrained Simulation)\n";
+printf "==================================================\n";
+
+let apply_temp_constraint := 0; # Deactivate thermal limit path boundary
+solve;
+
+printf "\n--- Case I Optimization Performance Logs ---\n";
+display Total_Cost;
+
+# ------------------------------------------------------------------------------
+# Execution Profile 2: Case II (Safety Path-Constrained Simulation)
+# ------------------------------------------------------------------------------
+printf "\n==================================================\n";
+printf "Executing Task: Case II (Path-Constrained Simulation)\n";
+printf "==================================================\n";
+
+let apply_temp_constraint := 1; # Enforce strict 50 degC threshold safety limit
+solve;
+
+printf "\n--- Case II Optimization Performance Logs ---\n";
+display Total_Cost;
